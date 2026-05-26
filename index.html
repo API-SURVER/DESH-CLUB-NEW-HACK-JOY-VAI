@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>𝐉𝐒™𝐎𝐖𝐍𝐄𝐑💓𝐉𝐎𝐘//𝐕𝐀𝐈 | LIVE NEXUS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@600;700&display=swap');
+
+        :root {
+            --bg: #0c061c;
+            --purple: #9d50ff;
+            --green: #00ffaa;
+            --cyan: #00e5ff;
+            --glass: rgba(20, 10, 40, 0.95);
+        }
+
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Rajdhani', sans-serif; color: #fff; }
+        .game-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: none; z-index: 1; }
+
+        .ai-panel {
+            position: fixed; top: 15px; left: 15px; width: 185px;
+            background: linear-gradient(180deg, #1d0d3d 0%, #0c061c 100%);
+            border: 1px solid var(--purple); border-radius: 12px;
+            z-index: 9999; box-shadow: 0 0 20px rgba(157, 80, 255, 0.3);
+            padding: 6px; box-sizing: border-box; touch-action: none;
+        }
+
+        #gate {
+            position: absolute; inset: 0; background: var(--glass); backdrop-filter: blur(8px);
+            z-index: 10000; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; border-radius: 11px;
+        }
+
+        .gate-icon { font-size: 20px; color: var(--purple); animation: pulse 2s infinite; }
+        .gate-in { width: 80%; padding: 7px; background: rgba(0,0,0,0.6); border: 1px solid var(--purple); border-radius: 5px; color: #fff; text-align: center; font-size: 10px; outline: none; margin-top: 10px;}
+        .login-btn { margin-top: 12px; width: 60%; padding: 6px; border-radius: 5px; border: none; background: linear-gradient(45deg, var(--purple), #6a11cb); color: white; font-family: 'Orbitron'; font-size: 8px; cursor: pointer; }
+
+        .p-head { display: flex; justify-content: space-between; font-size: 7px; margin-bottom: 4px; opacity: 0.8; }
+        .p-head b { color: var(--purple); }
+
+        .p-timer { display: flex; flex-direction: column; font-size: 7px; background: rgba(255,255,255,0.05); padding: 4px; border-radius: 3px; margin-bottom: 5px; }
+        #p-id { color: var(--cyan); font-family: 'Orbitron'; font-size: 9px; letter-spacing: 0.5px; margin-bottom: 2px; }
+        #timer { color: var(--purple); font-family: 'Orbitron'; font-size: 11px; font-weight: bold; text-align: right; }
+
+        .res-area { display: flex; align-items: center; justify-content: space-around; padding: 3px 0; background: rgba(157, 80, 255, 0.05); border-radius: 5px; margin-bottom: 5px; }
+        .p-circle { 
+            width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--green);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Orbitron'; font-size: 14px; box-shadow: 0 0 8px var(--green);
+        }
+        #res-bs { font-size: 16px; font-weight: 900; color: var(--green); text-shadow: 0 0 5px var(--green); }
+        #res-col { font-size: 6px; background: var(--green); color: #000; padding: 1px 5px; border-radius: 2px; font-weight: 800; display: block; margin-top: 2px; text-align: center; }
+
+        .mid-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 5px; }
+        .card { background: rgba(255,255,255,0.03); border: 0.5px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 3px; }
+        .lbl { font-size: 5px; color: #888; text-transform: uppercase; display: block; margin-bottom: 2px; }
+        
+        .hist { height: 35px; overflow-y: auto; font-size: 6px; }
+        .h-row { display: flex; justify-content: space-between; border-bottom: 0.1px solid rgba(255,255,255,0.05); padding: 1px 0; }
+        
+        .acc { font-size: 10px; font-family: 'Orbitron'; color: var(--cyan); }
+        .dots { display: flex; gap: 2px; margin-top: 2px; }
+        .dot { flex: 1; height: 3px; background: #333; border-radius: 1px; }
+        .dot.active { background: var(--purple); }
+
+        .ins-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px; margin-bottom: 5px; }
+        .ins-box { text-align: center; background: rgba(255,255,255,0.02); padding: 2px; border-radius: 3px; font-size: 5.5px; }
+        .ins-v { font-weight: 700; display: block; font-size: 7px; color: var(--purple); }
+
+        .btn-reg { background: linear-gradient(90deg, #ff8a00, #ff006e); color: #fff; text-align: center; padding: 5px; border-radius: 5px; font-size: 9px; font-weight: 800; text-decoration: none; display: block; box-shadow: 0 2px 8px rgba(255, 0, 110, 0.3); }
+
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+        
+        /* blink warning */
+        .server-warning {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(255,0,0,0.7);
+            color: white;
+            font-size: 8px;
+            padding: 3px 6px;
+            border-radius: 4px;
+            z-index: 10001;
+            font-family: monospace;
+            pointer-events: none;
+        }
+    </style>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+</head>
+<body>
+
+    <!-- গেটফ্রেম (Desh Club) - same as original but improved iframe behavior -->
+    <iframe class="game-frame" src="https://deshclub2.com/#/register?invitationCode"><https://tkclub2.com/#/home/AllLotteryGames/WinGo?id=1></iframe>
+
+    <div class="ai-panel" id="moveBox">
+        <div id="gate">
+            <div class="gate-icon">🔒</div>
+            <div style="color:var(--purple); font-size:7px; margin-top:5px; font-family:'Orbitron';">LIVE 30S CONNECTION</div>
+            <input type="password" id="key" class="gate-in" placeholder="ACCESS KEY">
+            <button onclick="unlockWithFirebase()" class="login-btn">UNLOCK</button>
+            <div style="font-size:5px; margin-top:6px; color:#aaa;">* admin controls server/game</div>
+        </div>
+
+        <div class="p-head">
+            <span>𝐉𝐒™𝐎𝐖𝐍𝐄𝐑💓𝐉𝐎𝐘//𝐕𝐀𝐈<b>NEXUS</b></span>
+            <div onclick="location.reload()" style="cursor:pointer">✖</div>
+        </div>
+
+        <div class="p-timer">
+            <span class="lbl" style="color:var(--purple)">LIVE PERIOD ID</span>
+            <div id="p-id">LOADING...</div>
+            <div id="timer">00:30</div>
+        </div>
+
+        <div class="res-area">
+            <div class="p-circle" id="n-val">?</div>
+            <div class="res-txt">
+                <span id="res-bs">WAIT</span>
+                <span id="res-col">COL</span>
+            </div>
+        </div>
+
+        <div class="mid-grid">
+            <div class="card">
+                <span class="lbl">History</span>
+                <div class="hist" id="h-box"></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:3px;">
+                <div class="card">
+                    <span class="lbl">Accuracy</span>
+                    <div class="acc" id="aiAccuracy">98.4%</div>
+                </div>
+                <div class="card">
+                    <span class="lbl">AI Conf.</span>
+                    <div class="dots" id="aiConfidenceDots">
+                        <div class="dot active"></div><div class="dot active"></div>
+                        <div class="dot active"></div><div class="dot active"></div>
+                        <div class="dot active"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ins-row">
+            <div class="ins-box">TREND<span class="ins-v" id="i-trend">...</span></div>
+            <div class="ins-box">SUGGEST<span class="ins-v" id="i-suggest">...</span></div>
+            <div class="ins-box">RISK<span class="ins-v" id="riskLevel" style="color:var(--green)">LOW</span></div>
+        </div>
+
+        <a href="#" id="premiumHackLink" class="btn-reg">PREMIUM HACK</a>
+    </div>
+
+    <div id="globalStatusMsg" class="server-warning" style="display:none;"></div>
+
+    <script>
+        // =============== FIREBASE CONFIG (EXACT SAME AS ADMIN PANEL - sonjit1-d921d) ===============
+        const firebaseConfig = {
+            apiKey: "AIzaSyC4oFNj2z_H1MU-ksf4A2RUQ77xRfYn1Wo",
+            authDomain: "sonjit1-d921d.firebaseapp.com",
+            databaseURL: "https://sonjit1-d921d-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "sonjit1-d921d",
+            storageBucket: "sonjit1-d921d.firebasestorage.app",
+            messagingSenderId: "725826790557",
+            appId: "1:725826790557:web:958e354500c2279a30e074",
+            measurementId: "G-0YTQ22YX7D"
+        };
+        
+        // Initialize Firebase only once
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const db = firebase.database();
+        
+        // ---------- GLOBAL STATE (controlled by admin) ----------
+        let isServerOnline = false;      // from firebase /server
+        let isGameActive = false;         // from firebase /game
+        let currentUserKeyValid = false;   // after valid key entry
+        let storedPasswordKey = null;      // to track if already unlocked
+        
+        // UI elements
+        const gateDiv = document.getElementById('gate');
+        const keyInput = document.getElementById('key');
+        const premiumLink = document.getElementById('premiumHackLink');
+        const statusMsgDiv = document.getElementById('globalStatusMsg');
+        
+        // Helper to update accessibility based on server+game status
+        function updatePanelAccessibility() {
+            // If server is offline -> block everything, show overlay message
+            if (!isServerOnline) {
+                if (gateDiv.style.display !== 'flex') {
+                    // if gate is closed but server offline, show gate with custom message
+                    gateDiv.style.display = 'flex';
+                    const gateContent = gateDiv.innerHTML;
+                    if (!gateDiv.querySelector('.server-offline-msg')) {
+                        const msgSpan = document.createElement('div');
+                        msgSpan.className = 'server-offline-msg';
+                        msgSpan.style.color = '#ff7777';
+                        msgSpan.style.fontSize = '7px';
+                        msgSpan.style.marginTop = '5px';
+                        msgSpan.innerText = '⚠️ SERVER OFFLINE (Admin)';
+                        gateDiv.appendChild(msgSpan);
+                    }
+                }
+                // show floating warning
+                statusMsgDiv.style.display = 'block';
+                statusMsgDiv.innerHTML = '🔴 SERVER OFFLINE | Admin control inactive';
+                statusMsgDiv.style.background = '#aa2222cc';
+                currentUserKeyValid = false;
+                return;
+            } 
+            
+            // server online, handle game active state
+            if (!isGameActive) {
+                statusMsgDiv.style.display = 'block';
+                statusMsgDiv.innerHTML = '🎮 GAME MODE: INACTIVE by Admin | Wait for activation';
+                statusMsgDiv.style.background = '#ff8800cc';
+                if (currentUserKeyValid) {
+                    // if game inactive but user was logged in, restrict predictions? we keep UI but show warning.
+                    document.getElementById('res-bs').innerHTML = 'GAME OFF';
+                    document.getElementById('res-bs').style.color = '#ffaa44';
+                    document.getElementById('i-suggest').innerHTML = 'OFF';
+                    document.getElementById('i-trend').innerHTML = 'OFF';
+                }
+                // but still if gate is open, we don't force close gate, but predictions frozen.
+                return;
+            } 
+            
+            // both server online & game active => normal state
+            statusMsgDiv.style.display = 'none';
+            if (gateDiv.style.display !== 'none') {
+                // if gate is visible but server/game ready, just keep gate until valid key
+                // but hide extra warnings
+                const offlineMsg = gateDiv.querySelector('.server-offline-msg');
+                if(offlineMsg) offlineMsg.remove();
+            }
+            
+            // if user already unlocked -> ensure prediction works
+            if(currentUserKeyValid) {
+                // resume prediction tick if needed
+                if(window.predictionInterval) {
+                    // already running
+                } else {
+                    startPredictionEngine();
+                }
+            }
+        }
+        
+        // Function to validate key against Firebase 'passwords' node
+        async function validateKeyAgainstFirebase(inputKey) {
+            if(!inputKey) return false;
+            try {
+                const snapshot = await db.ref('passwords').once('value');
+                let found = false;
+                snapshot.forEach(child => {
+                    const data = child.val();
+                    if(data && data.password === inputKey && data.active === true) {
+                        found = true;
+                    }
+                });
+                return found;
+            } catch(err) {
+                console.error("Firebase key check error", err);
+                return false;
+            }
+        }
+        
+        // Global unlock function (triggered by button)
+        window.unlockWithFirebase = async function() {
+            const enteredKey = keyInput.value.trim();
+            if (!enteredKey) {
+                alert("ACCESS KEY required");
+                return;
+            }
+            // first check server & game active? give warning but still allow if server online
+            if (!isServerOnline) {
+                alert("SERVER IS OFFLINE. Contact admin to start server.");
+                return;
+            }
+            if (!isGameActive) {
+                alert("GAME ENGINE is INACTIVE. Admin needs to activate game.");
+                return;
+            }
+            const isValid = await validateKeyAgainstFirebase(enteredKey);
+            if (isValid) {
+                currentUserKeyValid = true;
+                storedPasswordKey = enteredKey;
+                gateDiv.style.display = 'none';
+                // start prediction engine after unlock
+                startPredictionEngine();
+                // show success notification
+                const notif = document.createElement('div');
+                notif.innerText = '✅ ACCESS GRANTED | VIP MODE ACTIVE';
+                notif.style.position = 'fixed';
+                notif.style.bottom = '40px';
+                notif.style.left = '20px';
+                notif.style.background = '#00aa66';
+                notif.style.color = 'white';
+                notif.style.padding = '4px 10px';
+                notif.style.fontSize = '8px';
+                notif.style.borderRadius = '20px';
+                notif.style.zIndex = '10002';
+                setTimeout(() => notif.remove(), 2000);
+                document.body.appendChild(notif);
+            } else {
+                alert("ACCESS DENIED ! Invalid or inactive key. Contact admin for VIP access.");
+            }
+        };
+        
+        // ========== PREDICTION ENGINE (same logic but integrated with firebase status) ==========
+        const logicPattern = ["SMALL","BIG","BIG","SMALL","SMALL","SMALL","BIG","BIG","SMALL","SMALL","BIG","BIG","BIG","BIG","SMALL","SMALL","BIG","SMALL","BIG","SMALL","SMALL","BIG","BIG","BIG","BIG","SMALL","SMALL","BIG","BIG","SMALL","BIG","BIG","SMALL","SMALL","SMALL","BIG","SMALL","SMALL","BIG","BIG","BIG","SMALL","SMALL"];
+        
+        let predictionIntervalId = null;
+        
+        function startPredictionEngine() {
+            if(predictionIntervalId) clearInterval(predictionIntervalId);
+            // call immediately then set interval
+            updatePredictionCycle();
+            predictionIntervalId = setInterval(updatePredictionCycle, 1000);
+        }
+        
+        function updatePredictionCycle() {
+            // if server offline or game inactive or user not logged in -> show frozen or fallback UI but still update period ID but not prediction data?
+            if (!isServerOnline) {
+                document.getElementById('p-id').innerHTML = "SERVER OFFLINE";
+                document.getElementById('timer').innerHTML = "--:--";
+                document.getElementById('n-val').innerHTML = "?";
+                document.getElementById('res-bs').innerHTML = "OFFLINE";
+                document.getElementById('res-col').innerHTML = "HALT";
+                return;
+            }
+            if (!isGameActive) {
+                document.getElementById('p-id').innerHTML = "GAME HALT";
+                document.getElementById('timer').innerHTML = "00:00";
+                document.getElementById('n-val').innerHTML = "⛔";
+                document.getElementById('res-bs').innerHTML = "INACTIVE";
+                document.getElementById('res-col').innerHTML = "ADMIN";
+                return;
+            }
+            if (!currentUserKeyValid) {
+                // gate is visible but prediction fields can show locked state
+                document.getElementById('p-id').innerHTML = "🔒 LOCKED";
+                document.getElementById('timer').innerHTML = "00:00";
+                document.getElementById('n-val').innerHTML = "🔒";
+                document.getElementById('res-bs').innerHTML = "KEY NEEDED";
+                document.getElementById('res-col').innerHTML = "VIP";
+                return;
+            }
+            
+            // FULL PREDICTION ENGINE (same as original logic)
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const datePart = `${yyyy}${mm}${dd}`;
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+            const totalSecondsToday = (hours * 3600) + (minutes * 60) + seconds;
+            const periodIndex = Math.floor(totalSecondsToday / 30) + 1;
+            const currentPeriodId = `${datePart}30${String(periodIndex).padStart(5, '0')}`;
+            document.getElementById('p-id').innerText = currentPeriodId;
+            const remaining = 30 - (seconds % 30);
+            document.getElementById('timer').innerText = `00:${remaining < 10 ? '0'+remaining : remaining}`;
+            
+            // dynamic prediction
+            const patternIndex = periodIndex % logicPattern.length;
+            const pred = logicPattern[patternIndex];
+            let n = 0;
+            if (pred === "BIG") {
+                const bigArr = [5,6,7,8,9];
+                n = bigArr[Math.floor(Math.random() * bigArr.length)];
+            } else {
+                const smallArr = [0,1,2,3,4];
+                n = smallArr[Math.floor(Math.random() * smallArr.length)];
+            }
+            let col = "";
+            if ([1,3,7,9].includes(n)) col = "GREEN";
+            else if ([2,4,6,8].includes(n)) col = "RED";
+            else col = "VIOLET";
+            let theme = (col === "GREEN") ? "#00ffaa" : (col === "RED" ? "#ff3e3e" : "#9d50ff");
+            document.getElementById('n-val').innerHTML = n;
+            document.getElementById('n-val').style.borderColor = theme;
+            document.getElementById('n-val').style.boxShadow = `0 0 10px ${theme}`;
+            document.getElementById('res-bs').innerHTML = pred;
+            document.getElementById('res-bs').style.color = theme;
+            document.getElementById('res-col').innerHTML = col;
+            document.getElementById('res-col').style.background = theme;
+            document.getElementById('i-trend').innerHTML = pred;
+            document.getElementById('i-suggest').innerHTML = pred;
+            
+            // dynamic risk & accuracy based on game activity / server consistency
+            const riskElem = document.getElementById('riskLevel');
+            if(isGameActive && isServerOnline) {
+                riskElem.innerHTML = "LOW";
+                riskElem.style.color = "#00ffaa";
+            } else {
+                riskElem.innerHTML = "HIGH";
+                riskElem.style.color = "#ff6666";
+            }
+            
+            // update Accuracy% and confidence dots (to show sync with admin)
+            const accElem = document.getElementById('aiAccuracy');
+            if(isServerOnline && isGameActive) {
+                let baseAcc = 98.4;
+                let variation = (Math.sin(Date.now() / 60000) * 0.5).toFixed(1);
+                accElem.innerHTML = (baseAcc + parseFloat(variation)).toFixed(1) + "%";
+            } else {
+                accElem.innerHTML = "0.0%";
+            }
+            
+            // update confidence dots
+            const dotsContainer = document.getElementById('aiConfidenceDots');
+            let activeCount = 5;
+            if(!isServerOnline || !isGameActive) activeCount = 0;
+            else if(currentUserKeyValid) activeCount = 5;
+            dotsContainer.innerHTML = '';
+            for(let i=0; i<5; i++) {
+                let dotDiv = document.createElement('div');
+                dotDiv.className = 'dot';
+                if(i < activeCount) dotDiv.classList.add('active');
+                dotsContainer.appendChild(dotDiv);
+            }
+            
+            // history add only if period changes (keep original style)
+            const hBox = document.getElementById('h-box');
+            const lastRow = hBox.firstChild;
+            let lastPeriodShown = null;
+            if(lastRow && lastRow.innerText) {
+                const match = lastRow.innerText.match(/\.\.\.(\d+)/);
+                if(match) lastPeriodShown = match[1];
+            }
+            const periodStr = String(periodIndex).padStart(5, '0');
+            if(lastPeriodShown !== periodStr) {
+                let row = document.createElement('div');
+                row.className = 'h-row';
+                row.innerHTML = `<span>...${periodStr}</span> <span style="color:${theme}">${pred.charAt(0)}(${n})</span>`;
+                hBox.prepend(row);
+                if(hBox.children.length > 8) hBox.removeChild(hBox.lastChild);
+            }
+        }
+        
+        // ---------- FIREBASE REAL-TIME LISTENERS (server & game status from admin panel) ----------
+        db.ref('server').on('value', (snap) => {
+            let val = snap.val();
+            isServerOnline = (val === true);
+            updatePanelAccessibility();
+            if(!isServerOnline && currentUserKeyValid) {
+                // if server goes offline after unlock, show gate forced? but we keep key session but block predictions
+                if(gateDiv.style.display === 'none') {
+                    // show overlay warning but do not lock full gate
+                    const warnMsg = document.createElement('div');
+                    warnMsg.id = 'serverFallbackWarn';
+                    warnMsg.innerText = '⚠️ SERVER OFFLINE - Waiting for admin';
+                    warnMsg.style.position = 'absolute';
+                    warnMsg.style.bottom = '40px';
+                    warnMsg.style.left = '10px';
+                    warnMsg.style.background = '#ff4444';
+                    warnMsg.style.fontSize = '7px';
+                    warnMsg.style.padding = '2px 8px';
+                    warnMsg.style.borderRadius = '4px';
+                    warnMsg.style.zIndex = '10003';
+                    if(!document.getElementById('serverFallbackWarn')) document.body.appendChild(warnMsg);
+                    setTimeout(() => { const el = document.getElementById('serverFallbackWarn'); if(el) el.remove(); }, 2000);
+                }
+            } else {
+                const warn = document.getElementById('serverFallbackWarn');
+                if(warn) warn.remove();
+            }
+            // if server is online and game active and gate hidden, ensure prediction runs
+            if(isServerOnline && isGameActive && currentUserKeyValid && !predictionIntervalId) {
+                startPredictionEngine();
+            } else if((!isServerOnline || !isGameActive) && predictionIntervalId) {
+                // do not clear interval completely, but update will show halt; keep interval but conditionals handle ui
+            }
+        });
+        
+        db.ref('game').on('value', (snap) => {
+            let val = snap.val();
+            isGameActive = (val === true);
+            updatePanelAccessibility();
+            if(isServerOnline && isGameActive && currentUserKeyValid && !predictionIntervalId) {
+                startPredictionEngine();
+            }
+        });
+        
+        // also periodically re-validate key if admin deactivates key from database? optional: but if key gets disabled in admin, we should revoke access
+        // Listen to password changes to revoke access when key is set inactive or deleted.
+        function monitorKeyRevocation() {
+            if(!storedPasswordKey) return;
+            db.ref('passwords').on('value', (snapshot) => {
+                if(!currentUserKeyValid) return;
+                let keyStillValid = false;
+                snapshot.forEach(child => {
+                    const data = child.val();
+                    if(data && data.password === storedPasswordKey && data.active === true) {
+                        keyStillValid = true;
+                    }
+                });
+                if(!keyStillValid && currentUserKeyValid) {
+                    // key has been disabled or deleted by admin -> force logout
+                    currentUserKeyValid = false;
+                    storedPasswordKey = null;
+                    gateDiv.style.display = 'flex';
+                    // remove server offline msg if any
+                    const offlineMsg = gateDiv.querySelector('.server-offline-msg');
+                    if(offlineMsg) offlineMsg.remove();
+                    alert("⚠️ Your VIP access key has been revoked/deactivated by admin.");
+                    if(predictionIntervalId) {
+                        clearInterval(predictionIntervalId);
+                        predictionIntervalId = null;
+                    }
+                    // reset prediction UI
+                    document.getElementById('res-bs').innerHTML = "LOCKED";
+                    document.getElementById('n-val').innerHTML = "🚫";
+                    document.getElementById('i-suggest').innerHTML = "---";
+                }
+            });
+        }
+        
+        // Initialization: set default server/game values if missing (to avoid null)
+        function initDefaultNodes() {
+            db.ref('server').once('value').then(snap => {
+                if(snap.val() === null) db.ref('server').set(false);
+            });
+            db.ref('game').once('value').then(snap => {
+                if(snap.val() === null) db.ref('game').set(false);
+            });
+        }
+        initDefaultNodes();
+        
+        // start monitoring key validity
+        monitorKeyRevocation();
+        
+        // initially predictions not started until unlock, but we start a dummy interval to keep time? no, to avoid errors.
+        // On load, check if gate is visible, no predictions yet.
+        // drag functionality
+        const box = document.getElementById("moveBox");
+        let drag = false, off = [0,0];
+        box.addEventListener('touchstart', (e) => {
+            if(e.target.tagName==='INPUT' || e.target.tagName==='BUTTON' || e.target.tagName==='A') return;
+            drag = true;
+            off = [box.offsetLeft - e.touches[0].clientX, box.offsetTop - e.touches[0].clientY];
+        });
+        box.addEventListener('touchmove', (e) => {
+            if (!drag) return; e.preventDefault();
+            box.style.left = (e.touches[0].clientX + off[0]) + 'px';
+            box.style.top = (e.touches[0].clientY + off[1]) + 'px';
+        }, {passive: false});
+        box.addEventListener('touchend', () => drag = false);
+        
+        // set initial UI update for server/gate status after db ready
+        setTimeout(() => {
+            updatePanelAccessibility();
+        }, 500);
+        
+        // premium hack link => optional redirect or just alert
+        premiumLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            if(currentUserKeyValid && isServerOnline && isGameActive) {
+                alert("✨ Premium hack features activated. Use prediction to win!");
+            } else {
+                alert("Access premium hack requires active VIP key + server online + game active.");
+            }
+        });
+        
+        console.log("🔥 Game Panel connected to Firebase (sonjit1-d921d) | Controlled by Admin Panel");
+    </script>
+</body>
+</html>
